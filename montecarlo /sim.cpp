@@ -124,9 +124,9 @@ int randomNumber(int l, int r) {
     uniform_int_distribution<int> dist(l, r); // uniform dist cuz each no has equal chance to appear and same goes for suit 
     return dist(rng);
 }
-
+set<pair<int,int>> present ; 
 void distribute( vector<hand> &hands, int numPlayers = 3){
-    set<pair<int,int>> present ; 
+    
     hands.clear();
     for( int p = 0 ; p < numPlayers ; p++){
         vector<card> pHand ; 
@@ -150,8 +150,11 @@ void distribute( vector<hand> &hands, int numPlayers = 3){
 
 
 int main(){
+    hand Myhand = { card(spade, 14), card(club, 14), card(heart, 14)};
+    present.insert({{0, 14}, {1, 14}, {3, 14}}) ;
     vector<hand> hands; 
     distribute(hands, 3); 
+    hands.push_back(Myhand) ; 
 
     compare(hands); 
 
